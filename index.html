@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Professional ID Card Generator</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="app-header">
+      <h1>Professional Company Card Generator</h1>
+      <p class="sub">Generate a high-quality employee ID card with barcode and QR code inside the card.</p>
+    </header>
+
+    <main class="layout">
+      <!-- Form -->
+      <section class="panel form-panel">
+        <label>Full Name</label>
+        <input id="name" type="text" placeholder="Jane Doe" required />
+
+        <label>Designation</label>
+        <input id="designation" type="text" placeholder="Senior Developer" required />
+
+        <label>Department</label>
+        <input id="department" type="text" placeholder="Engineering" required />
+
+        <label>ID Number</label>
+        <input id="idNumber" type="text" placeholder="EMP-0000123" required />
+
+        <label>Expiry Date</label>
+        <input id="expiry" type="date" required />
+
+        <label>Profile Photo</label>
+        <input id="photo" type="file" accept="image/*" required />
+
+        <label>Company Logo (optional)</label>
+        <input id="logo" type="file" accept="image/*" />
+
+        <label>Accent Color</label>
+        <input id="bgColor" type="color" value="#0f3a5a" />
+
+        <div class="controls">
+          <button id="generateBtn" class="btn primary">Generate</button>
+          <button id="clearBtn" class="btn danger">Clear</button>
+        </div>
+      </section>
+
+      <!-- Preview -->
+      <section class="panel preview-panel">
+        <div class="card-wrap">
+          <div id="idCard" class="id-card">
+            <div class="card-top">
+              <div id="logoWrap" class="logo-wrap"></div>
+              <div class="company-name">DYNSOF CORPORATION</div>
+            </div>
+
+            <div class="card-middle">
+              <div class="photo-wrap" id="photoWrap"></div>
+              <div class="info">
+                <div class="info-line"><span class="label">Name:</span> <span id="displayName">Full Name</span></div>
+                <div class="info-line"><span class="label">Designation:</span> <span id="displayRole">Designation</span></div>
+                <div class="info-line"><span class="label">Department:</span> <span id="displayDept">Department</span></div>
+                <div class="info-line"><span class="label">ID Number:</span> <span id="displayId">EMP-00000</span></div>
+                <div class="info-line"><span class="label">Expiry Date:</span> <span id="displayExpiry">--/--/----</span></div>
+              </div>
+            </div>
+
+            <div class="card-bottom">
+              <div class="codes">
+                <div id="qrContainer" class="qr"></div>
+                <svg id="barcode"></svg>
+              </div>
+            </div>
+
+            <div class="gloss"></div>
+          </div>
+        </div>
+
+        <div class="preview-controls">
+          <button id="downloadBtn" class="btn success">Download PNG</button>
+          <button id="printBtn" class="btn neutral">Print Card</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Libraries -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
